@@ -20,6 +20,7 @@ use yii\helpers\ArrayHelper;
 class Products
 {
     const SKEEKS = 'skeeks';
+    const SITE = 'site';
     const PLATFORM = 'platform';
     const GOODS = 'goods';
     const AI = 'ai';
@@ -39,6 +40,13 @@ class Products
                 'icon'    => 'far fa-building',
                 'accent'  => null,
             ],
+            self::SITE     => [
+                'name'    => 'SkeekS Сайт',
+                'caption' => 'Быстрый сайт для вашего дела',
+                'url'     => 'https://skeeks-site.ru/',
+                'icon'    => 'fas fa-globe',
+                'accent'  => null,
+            ],
             self::PLATFORM => [
                 'name'    => 'SkeekS Платформа',
                 'caption' => 'Сайты, торговля и управление компанией',
@@ -55,8 +63,8 @@ class Products
             ],
             self::AI       => [
                 'name'    => 'SkeekS AI',
-                'caption' => 'Готовится к запуску',
-                'url'     => null,
+                'caption' => 'Помощник для текстов, картинок и сайтов',
+                'url'     => 'https://skeeks-ai.ru/',
                 'icon'    => 'fas fa-brain',
                 'accent'  => '#64dcdb',
             ],
