@@ -9,6 +9,8 @@
         text: function (root, name, words) {
             var el = api.slot(root, name), price = name.indexOf('price') === 0 && words.match(/^(.*?)\s*(\d[\d\s]*₽)$/);
             el.textContent = price ? price[1] + ' ' : words;
+            // The size of the title fits its longest word: words are never broken (mini-site.css).
+            if (name === 'head') root.querySelector('.sx-mini').style.setProperty('--mini-long', String(Math.max.apply(null, [1].concat(words.split(/\s+/).map(function (word) { return word.length + .35 * word.split('').filter(function (c) { return c !== c.toLowerCase(); }).length; })))));
             if (price) { var b = document.createElement('b'); b.textContent = price[2]; el.appendChild(b); }
         },
         vars: function (root, vars) {

@@ -94,6 +94,8 @@
             } catch (stopped) { if (stopped) throw stopped; }
         }
 
+        // The words fly over the page itself: scrolled away, they would hang over other sections.
+        window.addEventListener('scroll', function () { document.querySelectorAll('.sx-words-fly').forEach(function (word) { word.remove(); }); }, {passive: true});
         field.addEventListener('focus', sketch);
         field.addEventListener('input', function () { sketch(); grow(); });
         field.addEventListener('blur', function () { if (!field.value.trim() && h) play(); });

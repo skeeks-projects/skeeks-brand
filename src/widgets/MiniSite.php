@@ -21,7 +21,7 @@ use yii\helpers\Json;
  *     'look'    => 'split',                    // split, frame, round, plain — where the photo and the words stand
  *     'address' => 'zerno', 'zone' => '.example.ru',
  *     'photo'   => $url,
- *     'vars'    => ['bg' => '#16212f', 'ink' => '#fff', 'accent' => '#f6bf4a', 'on-accent' => '#16212f', 'title' => '#f6bf4a', 'font' => '700 1em Oswald'],
+ *     'vars'    => ['bg' => '#16212f', 'ink' => '#fff', 'accent' => '#f6bf4a', 'on-accent' => '#16212f', 'title' => '#f6bf4a', 'font' => '700 1em Oswald', 'char' => '.52'],
  *     'slots'   => ['name' => 'Зерно', 'phone' => '…', 'head' => '…', 'cta' => '…', 'price1' => 'Ржаной 260 ₽', 'price2' => '…', 'price3' => '…', 'hours' => '…'],
  * ]]) ?>
  *
@@ -103,9 +103,19 @@ class MiniSite extends Widget
         return Html::encode($text);
     }
 
+    /** Letters of the longest word; a capital one is a third wider. */
+    private static function longest(string $text): float
+    {
+        return max(array_merge([1], array_map(static function (string $word): float {
+            return round(mb_strlen($word) + .35 * preg_match_all('/\p{Lu}/u', $word), 2);
+        }, preg_split('/\s+/u', $text) ?: [])));
+    }
+
     private static function style(array $site): ?string
     {
         $style = [];
+        // The size of the title fits its longest word: words are never broken (mini-site.css). The same in mini-site.js.
+        $style['--mini-long'] = static::longest($site['slots']['head']);
         foreach ($site['vars'] as $name => $value) {
             $style['--mini-'.$name] = $value;
         }
