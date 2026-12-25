@@ -12,6 +12,7 @@
 | platform | SkeekS Платформа | #a6de58 |
 | goods | SkeekS Товары | #efd740 |
 | ai | SkeekS AI | #64dcdb |
+| site | SkeekS Сайт | #f478a0 (добавлен 25.12.2026; в preview.png появится при следующей сборке) |
 
 В каждом каталоге:
 - favicon.svg — редактируемый вектор, viewBox 0 0 128 128;

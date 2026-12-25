@@ -12,6 +12,7 @@
 | `skeeks\brand\widgets\SiteHeader` | Оболочка: шапка, поиск, выдвижное меню, знак продукта | Вместо своей шапки сайта, регистрирует `ShellAsset` |
 | `skeeks\brand\widgets\SiteFooter` | Подвал: призыв, навигация, соцсети, юридическая строка; вид плашки cookie | Вместо своего подвала, регистрирует `FooterAsset` (только CSS) |
 | `skeeks\brand\widgets\ProductSwitcher` | Логотип + стрелка «Выбрать продукт SkeekS» | Внутри `SiteHeader` или отдельно, сам регистрирует свой ассет |
+| `skeeks\brand\widgets\ProductMark` | Знак продукта «лампочка + skeeks + название» ссылкой: `ProductMark::link(Products::SITE, 'sx-site-header__logo')` | Для `brand`, `drawerBrand` шапки и `logo` подвала |
 | `skeeks\brand\widgets\Scene` | CSS-3D сцена первого экрана | Сам регистрирует `SceneAsset` |
 | `BlocksAsset`, `TilesAsset`, `ToneAsset` | Блоки страниц и карточки в стиле платформы | Только на страницах с этими блоками, см. «Блоки страниц» |
 | `skeeks\brand\widgets\WordsScene`, `SiteWall`, `WordEdits`, `MiniSite` | Живые сцены страниц о сборке сайтов | Каждая сама регистрирует свой бандл, см. «Сцены о сайтах» |
