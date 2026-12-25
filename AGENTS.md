@@ -22,6 +22,7 @@ Shared brand layer of SkeekS product sites. Read README.md first.
   mark. Sites pass data and may override tokens in their own `:root`; package tokens are
   declared with `:where(:root)` so they never win. Do not copy shell CSS back into a site.
 - Scripted demonstrations: `DemoAsset` owns only the runner (on-screen switch of `[data-sx-live]`, `window.sxDemo.register`, cursor/wait helpers). Scene markup and scenarios stay in the sites; do not move a site's scenarios here.
+- Scenes about building sites (`WordsScene`, `SiteWall`, `WordEdits` over `MiniSite`) are the exception the owner asked for (2026-12-25): markup and scenario live here, the site passes data only. Text of a visitor goes in by `textContent`; nothing is sent from a sketch.
 - The footer (`SiteFooter` + `FooterAsset`) also owns the cookie notice look; the notice markup belongs to skeeks/cms LegalComponent, so only CSS lives here.
 
 ## Assets

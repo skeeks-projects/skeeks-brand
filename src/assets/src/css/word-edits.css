@@ -1,0 +1,9 @@
+/* Edits of a site by words (widgets/WordEdits): the talk and the window that changes after it. */
+.sx-talk { display:flex; flex-direction:column; gap:.8rem; margin-top:1.8rem; }
+.sx-landing .sx-talk p,.sx-talk p { max-width:85%; margin:0; padding:.8rem 1.1rem; border-radius:16px; font-size:1.12rem; line-height:1.4; }
+.sx-landing .sx-talk .sx-talk__ask,.sx-talk .sx-talk__ask { align-self:flex-end; border-bottom-right-radius:4px; background:var(--sx-tone); color:#1a1015; font-weight:800; }
+.sx-landing .sx-talk .sx-talk__answer,.sx-talk .sx-talk__answer { align-self:flex-start; border-bottom-left-radius:4px; background:#253041; color:#fff; }
+.is-demo .sx-talk { justify-content:flex-end; height:15rem; overflow:hidden; -webkit-mask-image:linear-gradient(transparent,#000 25%); mask-image:linear-gradient(transparent,#000 25%); }
+.is-demo .sx-talk p { flex:none; animation:sx-talk-in .5s cubic-bezier(.2,.8,.2,1); }
+@keyframes sx-talk-in { from { opacity:0; transform:translateY(1.2rem); } }
+.sx-word-edits__window { --sx-mini-height:28rem; --sx-mini-height-mobile:17.5rem; }

@@ -1,0 +1,37 @@
+/* Words become a site (widgets/WordsScene): the window lies aside while the words fly into it, then stands up. */
+.sx-words { position:relative; }
+.sx-words__glow { position:absolute; left:50%; top:-6rem; z-index:-1; width:min(78rem,100vw); height:44rem; translate:-50% 0; border-radius:50%; background:radial-gradient(closest-side,rgba(238,77,125,.3),rgba(100,220,219,.1) 55%,transparent); pointer-events:none; }
+.sx-words__stage { perspective:1700px; perspective-origin:50% 20%; }
+.sx-words__window { max-width:62rem; margin:0 auto; transition:transform 1.5s cubic-bezier(.2,.8,.2,1); }
+.sx-words__window.is-lying { transform:rotateX(34deg) rotateZ(-6deg) scale(.88); }
+.sx-words__window.is-lying .sx-mini [data-slot]:not(.is-off):not(.sx-mini__photo) { transform:translateY(-.5rem); text-shadow:0 1.1rem .8rem rgba(0,0,0,.28); }
+.sx-words__form { position:relative; z-index:5; max-width:52rem; margin:1.1rem auto 0; padding:1.3rem 1.4rem 1.1rem; border:1px solid rgba(255,255,255,.18); border-radius:24px; background:#171e28; box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px rgba(var(--sx-tone-rgb),.08); }
+.sx-words__form:focus-within { border-color:var(--sx-tone); box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px rgba(var(--sx-tone-rgb),.2); }
+.sx-words__label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.sx-words__field { display:grid; }
+.sx-words__field>* { grid-area:1/1; min-width:0; min-height:6.4rem; margin:0; padding:0; font:700 1.4rem/1.5 Nunito,Arial,sans-serif; letter-spacing:normal; }
+.sx-landing .sx-words__field textarea,.sx-words__field textarea { width:100%; max-height:40vh; border:0; border-radius:0; outline:0; background:none; color:#fff; caret-color:var(--sx-tone); resize:none; }
+.sx-words__field textarea::placeholder { color:#aab5c3; opacity:1; }
+.sx-words__ghost { color:#c5ceda; pointer-events:none; }
+.sx-words__ghost span { transition:opacity .3s; }
+.sx-words__ghost .is-gone { opacity:.3; }
+.sx-words__ghost:after { content:''; display:inline-block; width:2px; height:1.2em; margin-left:2px; vertical-align:-.2em; background:var(--sx-tone); animation:sx-words-caret 1s steps(2) infinite; }
+@keyframes sx-words-caret { 50% { opacity:0; } }
+.sx-words__row { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1rem; margin-top:.8rem; }
+.sx-words__row .sx-btn { margin-left:auto; border:0; font-family:inherit; font-size:1.1rem; cursor:pointer; }
+.sx-words__add { display:inline-flex; align-items:center; gap:.6rem; min-height:2.9rem; padding:0 1.1rem; border:1px solid rgba(255,255,255,.28); border-radius:999px; background:none; color:#fff; font:800 1rem Nunito,Arial,sans-serif; cursor:pointer; }
+.sx-words__add[hidden] { display:none; }
+.sx-words__add:hover { border-color:#fff; }
+.sx-words__add.is-on { border-color:var(--sx-tone); background:var(--sx-tone); color:#1a1015; }
+.sx-landing .sx-words__status,.sx-words__status { margin:.8rem 0 0; color:#ffc2d3; font-size:1.05rem; }
+.sx-words-fly { position:fixed; left:0; top:0; z-index:40; padding:.15em .5em; border-radius:.5em; transform-origin:0 0; background:linear-gradient(115deg,#ee4d7d,#efd740); color:#1a1015; font:800 1.4rem/1.2 Nunito,Arial,sans-serif; white-space:nowrap; box-shadow:0 10px 40px rgba(238,77,125,.55); pointer-events:none; }
+@media (max-width:575px) {
+    .sx-words__form { margin-top:.8rem; padding:1.1rem; }
+    .sx-words__field>* { min-height:7rem; font-size:1.15rem; }
+    .sx-words__row { gap:.6rem; }
+    .sx-words__add,.sx-words__row .sx-btn { flex:1 1 auto; justify-content:center; min-height:3.1rem; }
+    .sx-words__window.is-lying { transform:rotateX(28deg) rotateZ(-4deg) scale(.86); }
+    .sx-words-fly { font-size:1.05rem; }
+}
+/* Without room and motion for the scene the sketch still follows the words. */
+@media (prefers-reduced-motion:reduce) { .sx-words__window { transition:none; } .sx-words__ghost:after { animation:none; } }

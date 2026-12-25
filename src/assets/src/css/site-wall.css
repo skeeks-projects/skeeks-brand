@@ -1,0 +1,22 @@
+/* A wall of site pictures (widgets/SiteWall). <section class="sx-band sx-band--plain sx-wall-band" data-sx-live>
+   <div class="sx-wrap">words</div> wall </section>; the words are on the left, the wall goes over the right edge. */
+.sx-wall-band { position:relative; overflow:hidden; min-height:46rem; display:grid; align-items:center; }
+.sx-wall-band>.sx-wrap { position:relative; z-index:2; width:100%; }
+.sx-wall-band .sx-band-head { max-width:33rem; margin:0; }
+.sx-wall-band:after { content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg,#10151d 30%,transparent 62%),linear-gradient(#10151d,transparent 14%,transparent 86%,#10151d); pointer-events:none; }
+.sx-wall { position:absolute; right:8vw; top:-10rem; z-index:1; display:flex; gap:1.6rem; transform:perspective(1800px) rotateX(18deg) rotateY(-20deg) rotateZ(7deg); }
+.sx-wall__column { width:28rem; animation:sx-wall-up 60s linear infinite; animation-play-state:paused; }
+.sx-wall__column--down { animation-direction:reverse; animation-duration:74s; }
+[data-sx-running="true"] .sx-wall__column { animation-play-state:running; }
+@keyframes sx-wall-up { to { transform:translateY(-50%); } }
+.sx-wall ul { margin:0; padding:0; list-style:none; }
+.sx-wall li { padding-bottom:1.6rem; }
+.sx-wall img { display:block; width:100%; height:auto; border-radius:14px; box-shadow:0 20px 40px rgba(0,0,0,.4); }
+@media (max-width:991px) {
+    .sx-wall-band { display:block; min-height:0; padding-bottom:0; }
+    .sx-wall-band:after { background:linear-gradient(transparent 82%,#10151d); }
+    .sx-wall { position:relative; right:auto; top:auto; justify-content:center; align-items:flex-start; gap:1rem; height:34rem; margin-top:2rem; overflow:hidden; transform:none; }
+    .sx-wall__column { width:15rem; }
+}
+@media (max-width:575px) { .sx-wall__column { width:calc(50vw - 1.4rem); } .sx-wall li { padding-bottom:1rem; } .sx-wall img { border-radius:9px; } }
+@media (prefers-reduced-motion:reduce) { .sx-wall__column { animation:none; } }

@@ -45,7 +45,7 @@ class Products
                 'caption' => 'Быстрый сайт для вашего дела',
                 'url'     => 'https://skeeks-site.ru/',
                 'icon'    => 'fas fa-globe',
-                'accent'  => null,
+                'accent'  => '#f478a0',
             ],
             self::PLATFORM => [
                 'name'    => 'SkeekS Платформа',
