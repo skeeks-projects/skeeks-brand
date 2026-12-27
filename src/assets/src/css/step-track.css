@@ -57,3 +57,20 @@
     .sx-step-track.is-live.is-held li.is-active .sx-step-track__line i { transform:scaleY(0); }
 }
 @media (max-width:575px) { .sx-step-track { gap:2.4rem; } .sx-step-track li { padding-left:3.7rem; } .sx-step-track__node { width:2.8rem; height:2.8rem; } .sx-step-track__line { left:1.3rem; top:3.1rem; bottom:-2.1rem; } .sx-step-track__card { padding:1.1rem 1.1rem 1.3rem; } .sx-step-track__number { right:1rem; top:.9rem; } }
+/* A short line of the way, one step goes on now (StepTrack::$now): the same in a row on a telephone. */
+.sx-step-track.is-short { grid-template-columns:repeat(var(--steps,3),minmax(0,1fr)); gap:0; }
+.sx-step-track.is-short li { align-items:center; padding:0 .3rem; text-align:center; }
+.sx-step-track.is-short .sx-step-track__node { position:relative; left:auto; top:auto; width:3rem; height:3rem; margin:0 0 .6rem; font-size:1.1rem; }
+.sx-step-track.is-short .sx-step-track__line { left:calc(50% + 1.7rem); right:calc(-50% + 1.7rem); top:1.42rem; bottom:auto; width:auto; height:3px; }
+.sx-step-track.is-short .sx-step-track__line i { transform:scaleX(0); }
+.sx-step-track.is-short .is-past .sx-step-track__line i { transform:none; }
+.sx-step-track.is-short strong { font-size:1.05rem; line-height:1.25; text-wrap:balance; }
+.sx-step-track.is-short li:not(.is-past,.is-active) :is(strong,.sx-step-track__node) { opacity:.62; }
+.sx-step-track.is-short .is-past .sx-step-track__node { background:color-mix(in srgb,var(--sx-tone) 22%,#11161f); }
+.sx-step-track.is-short .is-active .sx-step-track__node { background:var(--sx-tone); color:#10181f; }
+.sx-step-track.is-short .is-active .sx-step-track__node:after { content:''; position:absolute; inset:-2px; border-radius:50%; box-shadow:0 0 0 0 var(--sx-tone); animation:sx-step-breath 2.4s ease-out infinite; }
+.sx-step-track.is-short .is-active .sx-step-track__line i { width:40%; right:auto; transform:none; background:linear-gradient(90deg,transparent,var(--sx-tone),transparent); animation:sx-step-run 2.4s ease-in-out infinite; }
+@keyframes sx-step-breath { from { box-shadow:0 0 0 0 color-mix(in srgb,var(--sx-tone) 60%,transparent); } 80%,to { box-shadow:0 0 0 1rem transparent; } }
+@keyframes sx-step-run { from { left:-40%; } 80%,to { left:100%; } }
+@media (max-width:575px) { .sx-step-track.is-short .sx-step-track__node { width:2.5rem; height:2.5rem; margin-bottom:.4rem; font-size:1rem; } .sx-step-track.is-short .sx-step-track__line { left:calc(50% + 1.45rem); right:calc(-50% + 1.45rem); top:1.18rem; } .sx-step-track.is-short strong { font-size:.95rem; } }
+@media (prefers-reduced-motion:reduce) { .sx-step-track.is-short .is-active .sx-step-track__node:after { animation:none; } .sx-step-track.is-short .is-active .sx-step-track__line i { display:none; } }

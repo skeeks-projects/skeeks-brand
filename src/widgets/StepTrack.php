@@ -36,11 +36,16 @@ class StepTrack extends Widget
 
     /** @var array[] icon, tone (a tone of the platform), scene, title, text — text may hold HTML */
     public $steps = [];
+    /** @var int|null The step that goes on now, from 0: a short line of the way instead of cards — signs and titles, what is behind is ticked off. No scenes, no wave. */
+    public $now;
     public $options = [];
 
     public function run()
     {
         StepTrackAsset::register($this->view);
+        if ($this->now !== null) {
+            return $this->short();
+        }
         $list = '';
         foreach ($this->steps as $n => $step) {
             $scene = $step['scene'] ?? '';
@@ -50,6 +55,20 @@ class StepTrack extends Widget
         }
         $options = $this->options + ['data-sx-step-track' => true, 'style' => '--steps:'.count($this->steps)];
         Html::addCssClass($options, 'sx-step-track');
+
+        return Html::tag('ol', $list, $options);
+    }
+
+    private function short(): string
+    {
+        $list = '';
+        foreach ($this->steps as $n => $step) {
+            $past = $n < $this->now;
+            $list .= Html::tag('li', '<span class="sx-step-track__node" aria-hidden="true"><i class="'.Html::encode($past ? 'fas fa-check' : $step['icon']).'"></i></span><span class="sx-step-track__line" aria-hidden="true"><i></i></span>'
+                .'<strong>'.Html::encode($step['title']).'</strong>', ['data-sx-tone' => $step['tone'] ?? null, 'class' => $past ? 'is-past' : ($n === $this->now ? 'is-active' : null), 'aria-current' => $n === $this->now ? 'step' : null]);
+        }
+        $options = $this->options + ['style' => '--steps:'.count($this->steps)];
+        Html::addCssClass($options, 'sx-step-track is-short');
 
         return Html::tag('ol', $list, $options);
     }
