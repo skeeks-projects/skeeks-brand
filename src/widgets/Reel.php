@@ -21,6 +21,7 @@ use yii\helpers\Html;
  *     'captions' => $vtt,
  *     'seconds'  => 37,
  *     'label'    => 'Посмотреть, как это работает',
+ *     'short'    => 'Ролик',                          // the word seen on a telephone; a screen reader hears the whole label everywhere
  *     'title'    => 'Как это работает',               // name of the window for a screen reader
  *     'action'   => '<a class="sx-btn" href="/request">Начать разговор</a>',   // trusted HTML: what is offered in the end
  * ]) ?>
@@ -38,6 +39,10 @@ class Reel extends Widget
     public $seconds = 0;
 
     public $label = 'Посмотреть, как это работает';
+
+    /** @var string Seen instead of the label where there is little room (up to 575 px); empty — the label is seen everywhere. */
+    public $short = '';
+
     public $title = 'Как это работает';
 
     /** @var string Trusted HTML: one link or button. */
@@ -58,7 +63,8 @@ class Reel extends Widget
         Html::addCssClass($options, 'sx-reel-open');
         $time = $this->seconds ? sprintf('%d:%02d', intdiv($this->seconds, 60), $this->seconds % 60) : '';
 
-        return Html::tag('a', '<i class="fas fa-play" aria-hidden="true"></i><span>'.Html::encode($this->label).'</span>'
+        return Html::tag('a', '<i class="fas fa-play" aria-hidden="true"></i><span class="sx-reel-label">'.Html::encode($this->label).'</span>'
+                .($this->short ? '<span class="sx-reel-short" aria-hidden="true">'.Html::encode($this->short).'</span>' : '')
                 .($time ? '<small><span class="sx-reel-hidden">, длина ролика </span>'.$time.'</small>' : ''), $options)
             // A template is inert: nothing in it is fetched.
             .Html::tag('template', $this->window(), ['data-sx-reel-window' => $this->id]);
