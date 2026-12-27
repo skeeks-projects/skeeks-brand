@@ -50,7 +50,11 @@
                 clip.texture = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, clip.texture);
                 [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p[0], p[1]); });
             } else gl.bindTexture(gl.TEXTURE_2D, clip.texture);
-            if (video.readyState > 1 && clip.seen !== video.currentTime) { clip.seen = video.currentTime; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video); clip.drawn = true; }
+            if (video.readyState > 1 && clip.seen !== video.currentTime) {
+                clip.seen = video.currentTime;
+                // A browser may refuse the frame ("cross-origin data"): the picture stays, not an error at every frame.
+                try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video); clip.drawn = true; } catch (e) { die(); }
+            }
         }
         /* One storey and the width of the mouths, as shares of the whole picture. */
         function storey(clip) { var v = clip.video, h = Math.round(v.videoWidth * RATIO / 2) * 2; return [h / v.videoHeight, 1]; }
@@ -69,8 +73,8 @@
             if (!w) return;
             if (kit.canvas.width !== w) { kit.canvas.width = w; kit.canvas.height = h; gl.viewport(0, 0, w, h); now.seen = -1; }
             upload(now, 1);
-            if (!now.drawn) return;
-            if (was && k < 1) upload(was, 0); else if (was) { if (was !== now) was.video.pause(); was = null; }
+            if (dead || !now.drawn) return;
+            if (was && k < 1) { upload(was, 0); if (dead) return; } else if (was) { if (was !== now) was.video.pause(); was = null; }
             var a = was || now;
             gl.uniform1i(u.a, was ? 0 : 1); gl.uniform1i(u.b, 1); gl.uniform2fv(u.fa, storey(a)); gl.uniform2fv(u.fb, storey(now)); gl.uniform1f(u.k, k);
             gl.uniform1f(u.la, a.name === 'speak' ? held : -1); gl.uniform1f(u.lb, now.name === 'speak' && level !== null ? held : -1);
