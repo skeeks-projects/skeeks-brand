@@ -2,7 +2,7 @@
  * Scripted page demonstrations.
  *
  * [data-sx-live] sections get data-sx-running="true" only while they are on screen,
- * the tab is visible and prefers-reduced-motion is off; CSS loops key off it.
+ * the tab is visible, no dialog lies over them and prefers-reduced-motion is off; CSS loops key off it.
  * A site registers scenarios by name; every [data-sx-demo="name"] inside a
  * [data-sx-live] section is started with a helper object. Steps advance only while
  * the section is running, so a scenario pauses off screen and resumes where it was.
@@ -20,12 +20,15 @@
         section.dataset.sxLiveReady = '1';
         var visible = !('IntersectionObserver' in window);
         function update() {
-            section.dataset.sxRunning = String(visible && !document.hidden && !preference.matches);
+            var over = document.querySelector('dialog[open]');
+            section.dataset.sxRunning = String(visible && !document.hidden && !preference.matches && (!over || over.contains(section)));
         }
         if (!visible) {
             new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; update(); }, {threshold: 0}).observe(section);
         }
         document.addEventListener('visibilitychange', update);
+        document.addEventListener('toggle', update, true);
+        document.addEventListener('close', update, true);
         if (preference.addEventListener) preference.addEventListener('change', update);
         update();
     }
