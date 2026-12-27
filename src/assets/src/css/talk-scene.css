@@ -1,0 +1,95 @@
+/* A talk becomes a site (widgets/TalkScene). The light is drawn over the window and under the mascot and the words. */
+.sx-talk-scene { position:relative; isolation:isolate; overflow:clip; display:grid; align-items:center; min-height:min(56rem,calc(100svh - 5.8rem)); padding:1.6rem 0 2.2rem; background:radial-gradient(ellipse 50% 60% at 70% 45%,rgba(166,222,88,.13),transparent 70%),radial-gradient(ellipse 45% 55% at 98% 90%,rgba(100,220,219,.12),transparent 70%),radial-gradient(ellipse 40% 50% at 0 100%,rgba(239,215,64,.08),transparent 70%),#0b0f15; }
+.sx-talk-scene__light { position:absolute; inset:0; z-index:3; width:100%; height:100%; pointer-events:none; }
+.sx-talk-scene__grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:0 3rem; align-items:center; width:100%; }
+.sx-talk-scene h1 { font-size:clamp(2.4rem,3.55vw,4.2rem); line-height:1.06; letter-spacing:-.035em; text-wrap:balance; }
+.sx-talk-scene h1 em { display:block; font-style:normal; color:#a6de58; }
+.sx-talk-scene .sx-lead { max-width:46ch; margin:1.2rem 0 1.6rem; color:#cbd4df; font-size:1.2rem; line-height:1.55; }
+.sx-talk-scene__stage { position:relative; margin-right:-3rem; padding:0 0 8.5rem 4.5rem; }
+.sx-talk-scene__window { position:relative; aspect-ratio:8/5; z-index:1; transform:perspective(1700px) rotateY(-10deg) rotateX(3deg); transform-origin:60% 50%; }
+.sx-talk-scene__shot { display:block; width:100%; height:100%; object-fit:cover; border-radius:14px; box-shadow:0 50px 120px rgba(0,0,0,.65); transition:opacity .7s; }
+.sx-talk-scene__shot.is-off { opacity:0; transition-duration:.35s; }
+.sx-talk-scene__corner { position:absolute; width:0; height:0; }
+.sx-talk-scene__mascot { position:absolute; pointer-events:none; z-index:4; left:-2.6rem; bottom:0; width:min(23rem,44%); transition:left 1s cubic-bezier(.4,0,.2,1),bottom 1s cubic-bezier(.4,0,.2,1),width 1s cubic-bezier(.4,0,.2,1); }
+.sx-talk-scene__words { position:absolute; z-index:5; left:42%; bottom:1rem; display:grid; justify-items:start; gap:1.1rem; max-width:24rem; }
+.sx-landing .sx-talk-scene__say { margin:0; padding:.95rem 1.35rem; border-radius:24px 24px 24px 6px; background:#fff; color:#141b25; font-size:1.3rem; font-weight:800; line-height:1.35; text-wrap:balance; box-shadow:0 20px 60px rgba(0,0,0,.35); transition:opacity .25s,transform .45s cubic-bezier(.2,1.3,.4,1); }
+.sx-landing .sx-talk-scene__say.is-off { opacity:0; transform:translateY(1.2rem) scale(.94); }
+.sx-landing .sx-talk-scene__say.is-gone { opacity:0; transition:none; }
+/* He is by the button: his words are beside him. */
+.sx-talk-scene__stage.is-away .sx-talk-scene__mascot { z-index:7; }
+.sx-talk-scene__stage.is-away .sx-talk-scene__words { z-index:7; }
+.sx-landing .sx-talk-scene__stage.is-away .sx-talk-scene__say { position:absolute; z-index:7; right:auto; bottom:auto; pointer-events:none; padding:.7rem 1.1rem; border-radius:20px 20px 20px 5px; font-size:1.25rem; white-space:nowrap; }
+/* A word in the time of the works: the name of the work gives way. */
+.sx-landing .sx-talk-scene__stage.is-telling .sx-talk-scene__note { opacity:0; }
+/* He may be pressed; while he has gone down the page, his place here is empty (Companion). */
+.sx-talk-scene__mascot.is-live { pointer-events:auto; cursor:pointer; }
+.sx-talk-scene.is-left :is(.sx-talk-scene__mascot,.sx-talk-scene__say) { visibility:hidden; }
+/* Captions: a word appears when it is said, the one being said is marked. Marks take no room. */
+.sx-talk-scene__say [data-word] { border-radius:.28em; transition:opacity .12s,background-color .2s,box-shadow .2s; }
+.sx-talk-scene__say .is-next { opacity:0; }
+.sx-talk-scene__say .is-now { background:#a6de58; box-shadow:0 0 0 .14em #a6de58; }
+.sx-talk-scene__full { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.sx-landing .sx-talk-scene__say.is-waiting { opacity:0; animation:sx-talk-scene-say 0s 5s forwards; }
+@keyframes sx-talk-scene-say { to { opacity:1; } }
+.sx-talk-scene__say strong { display:block; margin-top:.5em; font-size:1.32em; font-weight:900; line-height:1.15; }
+/* The acquaintance: he is large, the question is between him and the field. */
+.is-hello .sx-talk-scene__mascot { left:47%; bottom:3rem; width:min(29rem,56%); }
+.is-hello .sx-talk-scene__words { left:0; bottom:auto; top:13%; width:51%; max-width:none; justify-items:end; }
+.sx-landing .is-hello .sx-talk-scene__say { padding:1.5rem 1.8rem 1.6rem; border-radius:32px 32px 6px 32px; font-size:1.55rem; }
+.sx-talk-scene__sound { display:inline-flex; align-items:center; gap:.65rem; min-height:3rem; padding:0 1.3rem; border:1px solid rgba(166,222,88,.6); border-radius:999px; background:rgba(13,17,24,.72); color:#fff; font:800 1.08rem Nunito,Arial,sans-serif; cursor:pointer; transition:border-color .2s,background .2s; }
+.sx-talk-scene__sound[hidden] { display:none; }
+.sx-talk-scene__sound i { color:#a6de58; }
+.sx-talk-scene__sound:hover { border-color:#a6de58; background:#1d2a1c; }
+.sx-talk-scene__sound.is-on { border-color:rgba(255,255,255,.28); }
+/* He asks to turn the sound on: for this time the button is the first in the scene. */
+.sx-talk-scene__stage.is-asking .sx-talk-scene__sound { min-height:3.6rem; padding:0 1.7rem; border-color:#a6de58; background:#a6de58; color:#10181f; font-size:1.2rem; animation:sx-talk-scene-ask 1.1s ease-in-out infinite alternate; }
+.sx-talk-scene__stage.is-asking .sx-talk-scene__sound i { color:inherit; }
+@keyframes sx-talk-scene-ask { from { box-shadow:0 0 0 0 rgba(166,222,88,.5); } to { box-shadow:0 0 0 .8rem rgba(166,222,88,.12),0 0 3rem rgba(166,222,88,.45); transform:scale(1.035); } }
+.sx-talk-scene__sound[aria-busy="true"] { opacity:.6; cursor:progress; }
+.sx-talk-scene__actions { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; margin-top:2.2rem; }
+.sx-talk-scene__actions .sx-btn { min-height:4.4rem; padding:.9rem 2.3rem; font-size:1.35rem; }
+.sx-talk-scene__second { display:inline-flex; align-items:center; gap:.75rem; min-height:4.4rem; padding:0 1.9rem; border:1px solid rgba(255,255,255,.34); border-radius:999px; background:rgba(13,17,24,.6); color:#fff; font:800 1.25rem Nunito,Arial,sans-serif; cursor:pointer; transition:border-color .2s; }
+.sx-talk-scene__second[hidden] { display:none; }
+.sx-talk-scene__second:hover { border-color:#fff; }
+.sx-talk-scene__actions>* { transition:box-shadow .5s,border-color .5s,transform .25s; }
+.sx-talk-scene__actions.is-called .sx-btn { box-shadow:0 0 0 7px rgba(166,222,88,.24),0 0 70px rgba(166,222,88,.5); }
+.sx-talk-scene__actions.is-called .sx-talk-scene__second { border-color:#a6de58; }
+.sx-landing .sx-talk-scene__note { position:absolute; z-index:5; right:3rem; bottom:5.4rem; margin:0; color:#fff; font-size:1.1rem; transition:opacity .4s; }
+.sx-talk-scene__link { color:inherit; text-decoration:none; }
+.sx-talk-scene__note a:hover strong { text-decoration:underline; text-underline-offset:.2em; }
+.sx-talk-scene__note strong { font-weight:900; }
+.sx-talk-scene__note span { color:#b8c3d0; }
+.sx-landing .sx-talk-scene__note.is-off { opacity:0; visibility:hidden; }
+@media (max-width:991px) {
+    .sx-landing .sx-talk-scene__stage.is-away .sx-talk-scene__note { opacity:0; }
+    .sx-talk-scene { min-height:0; padding:1.2rem 0 2rem; }
+    .sx-talk-scene__grid { grid-template-columns:minmax(0,1fr); }
+    .sx-talk-scene__copy { display:contents; }
+    .sx-talk-scene .sx-lead { max-width:none; margin:.7rem 0 1rem; }
+    .sx-talk-scene__stage { order:1; width:min(100%,40rem); margin:0 auto; padding:0 0 3.4rem 1.4rem; }
+    .sx-talk-scene__actions { order:2; margin-top:1.2rem; }
+    .sx-talk-scene__mascot { left:-.8rem; bottom:.2rem; width:39%; }
+    .sx-landing .sx-talk-scene__note { right:0; bottom:1rem; }
+    .sx-talk-scene__words { left:40%; bottom:3.6rem; }
+    .sx-talk-scene__stage:not(.is-hello) .sx-talk-scene__words { position:static; }
+    .sx-landing .sx-talk-scene__stage:not(.is-hello) .sx-talk-scene__say { position:absolute; left:38%; bottom:2.4rem; }
+    .sx-talk-scene__stage:not(.is-hello) .sx-talk-scene__sound { position:absolute; z-index:5; right:.5rem; top:.5rem; width:2.95rem; padding:0; justify-content:center; }
+    .sx-talk-scene__stage:not(.is-hello) .sx-talk-scene__sound span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+}
+@media (max-width:575px) {
+    .sx-talk-scene { padding-top:1rem; }
+    .sx-talk-scene h1 { max-width:none; font-size:2.15rem; }
+    .sx-talk-scene__actions { gap:.7rem; }
+    .sx-talk-scene__actions>* { flex:1 1 100%; justify-content:center; min-height:3.9rem!important; }
+    .sx-talk-scene .sx-lead { margin:.5rem 0 .8rem; font-size:1rem; line-height:1.45; }
+    .sx-talk-scene__stage { padding-bottom:2.2rem; }
+    .sx-talk-scene__words { left:36%; right:0; bottom:-.35rem; gap:.5rem; max-width:none; }
+    .sx-landing .sx-talk-scene__say { padding:.7rem 1rem; border-radius:18px 18px 18px 5px; font-size:1.05rem; }
+    .sx-talk-scene__sound { min-height:2.95rem; padding:0 1rem; font-size:1rem; }
+    .sx-talk-scene__stage.is-asking .sx-talk-scene__sound { min-height:3.1rem; padding:0 .9rem; font-size:1rem; }
+    .is-hello .sx-talk-scene__mascot { left:53%; bottom:.8rem; width:51%; }
+    .is-hello .sx-talk-scene__words { top:0; right:auto; width:57%; }
+    .sx-landing .is-hello .sx-talk-scene__say { padding:.9rem 1.05rem 1rem; border-radius:20px 20px 5px 20px; font-size:1.05rem; line-height:1.3; }
+    .sx-landing .sx-talk-scene__note { bottom:.35rem; font-size:.95rem; }
+    .sx-talk-scene__link span { display:none; }
+}

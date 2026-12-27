@@ -23,6 +23,8 @@ Shared brand layer of SkeekS product sites. Read README.md first.
   declared with `:where(:root)` so they never win. Do not copy shell CSS back into a site.
 - Scripted demonstrations: `DemoAsset` owns only the runner (on-screen switch of `[data-sx-live]`, `window.sxDemo.register`, cursor/wait helpers). Scene markup and scenarios stay in the sites; do not move a site's scenarios here.
 - Scenes about building sites (`WordsScene`, `SiteWall`, `WordEdits` over `MiniSite`) are the exception the owner asked for (2026-12-25): markup and scenario live here, the site passes data only. Text of a visitor goes in by `textContent`; nothing is sent from a sketch.
+- `TalkScene`, `WorkTiles` and `Mascot` were asked for by the owner for every product (2026-12-27). Works shown are real and signed as works of the studio; there are no lines on behalf of a person. Phrases of the mascot are ready ones, given by the site; the assistant answers elsewhere. Sound only after a click; never synthesize speech in the visitor's browser. Recordings belong to the site, with their source and licence.
+- `Companion` (owner, 2026-12-27): he never covers words or buttons of the page in his places (a place is an empty box, checked at 1024–1440), speaks once about a section and only when scrolling has stopped, and is silent under an open dialog and with a microphone on. Scene and companion talk by events `sx-companion` and `sx-scene-sound`; the sound is one for the page.
 - The footer (`SiteFooter` + `FooterAsset`) also owns the cookie notice look; the notice markup belongs to skeeks/cms LegalComponent, so only CSS lives here.
 
 ## Assets

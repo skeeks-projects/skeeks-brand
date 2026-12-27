@@ -1,0 +1,42 @@
+/* The mascot goes with the visitor down the page (widgets/Companion). In flight and in the corner he is fixed, in a place of the page he goes with the page. */
+.sx-companion { position:fixed; left:0; top:0; z-index:60; width:200px; transform-origin:0 0; will-change:transform; }
+.sx-companion[hidden],.sx-companion-trail[hidden],.sx-companion__sound[hidden] { display:none; }
+.sx-companion__press { display:block; width:100%; margin:0; padding:0; border:0; border-radius:60px; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.sx-companion__press:focus { outline:none; }
+.sx-companion__press:focus-visible { outline:5px solid #efd740; outline-offset:6px; }
+.sx-companion__mascot { transition:scale .25s cubic-bezier(.2,1.4,.4,1); }
+@media (hover:hover) { .sx-companion__press:hover .sx-companion__mascot { scale:1.06; } }
+/* Words and the button keep their size whatever his size is: --k is one over his scale. */
+.sx-companion .sx-companion__say { position:absolute; bottom:66%; width:max-content; max-width:min(17rem,var(--room,17rem)); margin:0; padding:.75rem 1.1rem; border-radius:20px; background:#fff; color:#141b25; font:800 1.1rem/1.32 Nunito,Arial,sans-serif; text-align:left; text-wrap:balance; box-shadow:0 14px 40px rgba(0,0,0,.4); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .25s,visibility .25s; }
+.sx-companion .sx-companion__say.is-left { right:92%; border-bottom-right-radius:5px; transform:scale(var(--k,1)); transform-origin:100% 100%; }
+.sx-companion .sx-companion__say.is-right { left:92%; border-bottom-left-radius:5px; transform:scale(var(--k,1)); transform-origin:0 100%; }
+.sx-companion .sx-companion__say.is-on { opacity:1; visibility:visible; }
+/* Words come one by one in a place given beforehand; parts of a long phrase stand one upon another. */
+.sx-companion__say { display:grid; }
+.sx-companion__say>span { grid-area:1/1; transition:opacity .2s; }
+.sx-companion__say>.is-off { opacity:0; }
+.sx-companion__say b { font-weight:inherit; border-radius:.3em; }
+.sx-companion__say .is-next { opacity:0; }
+.sx-companion__say .is-now { background:#a6de58; box-shadow:0 0 0 .14em #a6de58; }
+@media (min-width:1200px) { .sx-companion .sx-companion__say.is-wide { max-width:min(25rem,var(--room,25rem)); font-size:1.2rem; } }
+/* The sound: loud in colour while it is off, with its words at first, then a round sign. In the corner it stands over his head. */
+.sx-companion__sound { position:absolute; right:92%; bottom:28%; display:flex; align-items:center; justify-content:center; gap:.55rem; min-width:44px; height:44px; padding:0; border:0; border-radius:22px; background:#a6de58; color:#10181f; font:800 1rem/1 Nunito,Arial,sans-serif; white-space:nowrap; cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,.4); transform:scale(var(--k,1)); transform-origin:100% 100%; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.sx-companion__sound i { width:20px; font-size:17px; text-align:center; }
+.sx-companion__sound span { display:none; }
+.sx-companion__sound.is-named { padding:0 1.1rem 0 .9rem; }
+.sx-companion__sound.is-named span { display:inline; }
+.sx-companion__sound.is-on { background:#171e28; color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 8px 24px rgba(0,0,0,.4); }
+.sx-companion__sound[aria-busy=true] { opacity:.6; }
+.sx-companion__sound:focus { outline:none; }
+.sx-companion__sound:focus-visible { outline:3px solid #efd740; outline-offset:3px; }
+.sx-companion.is-right .sx-companion__sound { right:auto; left:92%; transform-origin:0 100%; }
+.sx-companion.is-corner .sx-companion__sound { right:0; left:auto; bottom:104%; transform-origin:100% 100%; }
+.sx-companion.is-corner .sx-companion__sound.is-named { bottom:max(104%,var(--tall,0px)); }
+.sx-companion-trail { position:fixed; inset:0; z-index:59; width:100%; height:100%; pointer-events:none; }
+/* He is alive on this page: the stills of his places give way to him. */
+.has-companion [data-sx-perch] { visibility:hidden; }
+/* The small corner: words beside him at the very edge of the screen. */
+@media (max-width:991px) {
+    .sx-companion .sx-companion__say { bottom:0; max-width:min(12rem,var(--room,12rem)); padding:.5rem .8rem; border-radius:16px; font-size:.95rem; line-height:1.25; }
+}
+@media print { .sx-companion,.sx-companion-trail { display:none; } }
