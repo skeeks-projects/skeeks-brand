@@ -1,6 +1,6 @@
-/* Skeeksi: clips of two seconds, 24 frames a second, seen through. A clip is an ordinary video of three storeys: colour, below — how opaque it is, in "speak" one more: the
+/* Skeeksi: clips of two seconds (show — four), 24 frames a second, seen through. A clip is an ordinary video of three storeys: colour, below — how opaque it is, in "speak" one more: the
    mouth opened in six ways for every frame. The video card puts them together; every browser that plays video plays them.
-   var lamp = window.sxMascot(element): be('hello' | 'idle' | 'listen' | 'think' | 'idea' | 'speak' | 'point' | 'point-down'), run(true | false), glow(0…1), load([names]),
+   var lamp = window.sxMascot(element): be('hello' | 'idle' | 'listen' | 'think' | 'idea' | 'speak' | 'point' | 'point-down' | 'point-up' | 'show'), run(true | false), glow(0…1), load([names]),
    mouth(0…1) — while he speaks, the mouth follows the voice; mouth(null) — the clip goes by itself again.
    Nothing is loaded before the first be(). No WebGL, no video, an error — the still picture stays. */
 (function () {

@@ -11,7 +11,7 @@ namespace skeeks\brand\assets;
 use yii\web\AssetBundle;
 
 /**
- * Skeeksi, the mascot: a still picture and five clips that come only when they are asked for; registered by the Mascot widget.
+ * Skeeksi, the mascot: a still picture and clips that come only when they are asked for; registered by the Mascot widget.
  */
 class MascotAsset extends AssetBundle
 {
